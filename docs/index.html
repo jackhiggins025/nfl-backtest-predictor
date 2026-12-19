@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFL Walk-Forward Backtested Game Predictor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="badge">Zero-Leakage Walk-Forward Backtest</div>
+        <h1>NFL Game Predictor &amp; Backtest Dashboard</h1>
+        <p class="subtitle">
+          Strict expanding-window out-of-sample evaluation on real nflverse historical games:
+          Dynamic Elo, Rolling Efficiency + Situational Features, and Regularized Ensemble vs. Vegas Closing Lines.
+        </p>
+      </div>
+      <div class="meta-pill" id="meta-pill">Loading verified backtest data...</div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <!-- Live Interactive Matchup Predictor -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Live NFL Matchup Predictor</h2>
+          <p class="card-desc" id="ratings-as-of">
+            Select any two NFL teams and situational inputs to compute Dynamic Elo + Regularized Ensemble projections.
+          </p>
+        </div>
+      </div>
+
+      <div class="predictor-controls">
+        <div class="field">
+          <label for="away-select">Away Team</label>
+          <select id="away-select"></select>
+        </div>
+        <div class="field">
+          <label for="home-select">Home Team</label>
+          <select id="home-select"></select>
+        </div>
+        <div class="field">
+          <label for="away-rest">Away Rest (Days)</label>
+          <input type="number" id="away-rest" value="7" min="3" max="21" />
+        </div>
+        <div class="field">
+          <label for="home-rest">Home Rest (Days)</label>
+          <input type="number" id="home-rest" value="7" min="3" max="21" />
+        </div>
+        <div class="field">
+          <label for="vegas-input">Optional Vegas Home Line</label>
+          <input type="number" id="vegas-input" placeholder="e.g. -3.5" step="0.5" />
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="toggle-chip"><input type="checkbox" id="chk-neutral" /> Neutral Site</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-playoff" /> Playoff Game</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-dome" /> Dome / Closed Roof</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-cold" /> Cold (&lt;40&deg;F)</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-wind" /> High Wind (&ge;15 mph)</label>
+      </div>
+
+      <div class="matchup-banner">
+        <div class="matchup-teams">
+          <div class="team-side">
+            <span class="team-abbr" id="away-abbr">BUF</span>
+            <span class="team-name" id="away-meta">Buffalo Bills</span>
+            <span class="prob-big" id="away-prob">46.0%</span>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Projected Line</div>
+            <div id="proj-line-big" style="font-size:1.35rem;font-weight:800;color:var(--accent-2);margin-top:2px;">SF -2.8</div>
+            <div id="fair-ml" style="font-size:12px;color:var(--muted);margin-top:2px;">Fair ML: -135 / +135</div>
+          </div>
+          <div class="team-side right">
+            <span class="team-abbr" id="home-abbr">SF</span>
+            <span class="team-name" id="home-meta">San Francisco 49ers</span>
+            <span class="prob-big" id="home-prob">54.0%</span>
+          </div>
+        </div>
+
+        <div class="prob-bar">
+          <div class="prob-fill-away" id="prob-fill-away" style="width:46%;"></div>
+          <div class="prob-fill-home" id="prob-fill-home" style="width:54%;"></div>
+        </div>
+
+        <div class="prediction-summary" id="prediction-summary"></div>
+      </div>
+    </section>
+
+    <!-- Model Comparison Table -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Out-of-Sample Model Comparison (2010&ndash;2025)</h2>
+          <p class="card-desc">All ML models trained strictly on seasons &lt; S and evaluated on season S with zero lookahead.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="model-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Games</th>
+              <th>SU Record</th>
+              <th>SU Accuracy</th>
+              <th>Brier Score &darr;</th>
+              <th>Log-Loss &darr;</th>
+              <th>Margin MAE &darr;</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Season-by-Season Performance -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Season-by-Season Walk-Forward Performance</h2>
+          <p class="card-desc">Pure Regularized Ensemble vs. Dynamic Elo vs. Vegas Closing Line across 16 complete NFL seasons.</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn-tab active" data-metric="acc">SU Accuracy (%)</button>
+          <button class="btn-tab" data-metric="brier">Brier Score</button>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="season-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- Calibration & ATS Bankroll -->
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Probability Calibration Curve</h2>
+            <p class="card-desc">Predicted win probability vs. realized win rate across 10% bins.</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="calibration-chart"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Cumulative ATS Flat-Bet Profit (-110 Odds)</h2>
+            <p class="card-desc">Pure Ensemble (zero Vegas inputs) vs. closing spread across edge thresholds.</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="bankroll-chart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- ATS Edge Buckets Table -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Against The Spread (ATS) Edge Bucket Analysis</h2>
+          <p class="card-desc">Simulated at standard -110 vig (52.38% break-even). Quarter-Kelly starts at 100u with 3% max stake cap.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="ats-table">
+          <thead>
+            <tr>
+              <th>Edge Bucket</th>
+              <th>Bets</th>
+              <th>W-L-P</th>
+              <th>ATS Win %</th>
+              <th>Flat Profit (u)</th>
+              <th>Flat ROI</th>
+              <th>Q-Kelly Final (100u)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Current Power Rankings -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Current NFL Power Rankings</h2>
+          <p class="card-desc">Updated sequentially through the latest completed nflverse games.</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn-tab active" data-conf="ALL">All (32)</button>
+          <button class="btn-tab" data-conf="AFC">AFC</button>
+          <button class="btn-tab" data-conf="NFC">NFC</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="rankings-table">
+          <thead>
+            <tr>
+              <th>Rank &amp; Team</th>
+              <th>Div</th>
+              <th>Record</th>
+              <th>Elo</th>
+              <th>EWMA Net (6g)</th>
+              <th>SOS Net (8g)</th>
+              <th>Off PPG (8g)</th>
+              <th>Def PPG (8g)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Data Source: nflverse / Lee Sharpe historical games dataset (games.csv)</span>
+      <span>100% Out-of-Sample Walk-Forward Backtest &bull; Built for GitHub Pages</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

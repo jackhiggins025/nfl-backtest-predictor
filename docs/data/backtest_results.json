@@ -1,0 +1,892 @@
+{
+  "meta": {
+    "generated_at": "2026-12-19T09:27:40Z",
+    "data_source": "nflverse/nfldata games.csv",
+    "warmup_seasons": "2006-2009",
+    "eval_seasons": "2010-2025",
+    "eval_start": 2010,
+    "eval_end": 2025,
+    "total_eval_games": 4363,
+    "latest_data_season": 2026,
+    "latest_data_date": "2026-12-17",
+    "validation_scheme": "Expanding-window walk-forward (train strictly on seasons < S, predict season S out-of-sample)"
+  },
+  "models": {
+    "elo": {
+      "label": "Dynamic NFL Elo",
+      "games": 4363,
+      "ties": 13,
+      "su_correct": 2816,
+      "su_total": 4350,
+      "su_accuracy": 0.6474,
+      "brier_score": 0.22,
+      "log_loss": 0.63136,
+      "mae_margin": 10.375
+    },
+    "rolling": {
+      "label": "Rolling Efficiency + Situational",
+      "games": 4363,
+      "ties": 13,
+      "su_correct": 2778,
+      "su_total": 4350,
+      "su_accuracy": 0.6386,
+      "brier_score": 0.2209,
+      "log_loss": 0.63342,
+      "mae_margin": 10.368
+    },
+    "ensemble": {
+      "label": "Regularized Ensemble (Pure Model)",
+      "games": 4363,
+      "ties": 13,
+      "su_correct": 2807,
+      "su_total": 4350,
+      "su_accuracy": 0.6453,
+      "brier_score": 0.2195,
+      "log_loss": 0.63024,
+      "mae_margin": 10.34
+    },
+    "market_informed": {
+      "label": "Market-Informed Ensemble",
+      "games": 4363,
+      "ties": 13,
+      "su_correct": 2891,
+      "su_total": 4350,
+      "su_accuracy": 0.6646,
+      "brier_score": 0.2107,
+      "log_loss": 0.61057
+    },
+    "vegas": {
+      "label": "Vegas Closing Line",
+      "games": 4363,
+      "ties": 13,
+      "su_correct": 2888,
+      "su_total": 4350,
+      "su_accuracy": 0.6639,
+      "brier_score": 0.21054,
+      "log_loss": 0.61008,
+      "mae_margin": 10.054
+    }
+  },
+  "seasons": [
+    {
+      "season": 2010,
+      "games": 267,
+      "elo_acc": 0.6292,
+      "roll_acc": 0.6067,
+      "ens_acc": 0.6292,
+      "mkt_acc": 0.6592,
+      "vegas_acc": 0.6554,
+      "elo_brier": 0.23155,
+      "ens_brier": 0.23067,
+      "mkt_brier": 0.22005,
+      "vegas_brier": 0.22092
+    },
+    {
+      "season": 2011,
+      "games": 267,
+      "elo_acc": 0.6592,
+      "roll_acc": 0.6929,
+      "ens_acc": 0.6554,
+      "mkt_acc": 0.6667,
+      "vegas_acc": 0.6704,
+      "elo_brier": 0.21287,
+      "ens_brier": 0.21088,
+      "mkt_brier": 0.20589,
+      "vegas_brier": 0.20385
+    },
+    {
+      "season": 2012,
+      "games": 267,
+      "elo_acc": 0.6429,
+      "roll_acc": 0.6429,
+      "ens_acc": 0.6541,
+      "mkt_acc": 0.6466,
+      "vegas_acc": 0.6466,
+      "elo_brier": 0.21895,
+      "ens_brier": 0.21848,
+      "mkt_brier": 0.20855,
+      "vegas_brier": 0.20836
+    },
+    {
+      "season": 2013,
+      "games": 267,
+      "elo_acc": 0.6429,
+      "roll_acc": 0.6353,
+      "ens_acc": 0.6504,
+      "mkt_acc": 0.7105,
+      "vegas_acc": 0.7105,
+      "elo_brier": 0.21585,
+      "ens_brier": 0.21539,
+      "mkt_brier": 0.2019,
+      "vegas_brier": 0.20213
+    },
+    {
+      "season": 2014,
+      "games": 267,
+      "elo_acc": 0.688,
+      "roll_acc": 0.6579,
+      "ens_acc": 0.6654,
+      "mkt_acc": 0.6729,
+      "vegas_acc": 0.6654,
+      "elo_brier": 0.20691,
+      "ens_brier": 0.20741,
+      "mkt_brier": 0.20694,
+      "vegas_brier": 0.20609
+    },
+    {
+      "season": 2015,
+      "games": 267,
+      "elo_acc": 0.6816,
+      "roll_acc": 0.6629,
+      "ens_acc": 0.6554,
+      "mkt_acc": 0.6292,
+      "vegas_acc": 0.6255,
+      "elo_brier": 0.22357,
+      "ens_brier": 0.22388,
+      "mkt_brier": 0.22891,
+      "vegas_brier": 0.22867
+    },
+    {
+      "season": 2016,
+      "games": 267,
+      "elo_acc": 0.6642,
+      "roll_acc": 0.6415,
+      "ens_acc": 0.6453,
+      "mkt_acc": 0.6453,
+      "vegas_acc": 0.6528,
+      "elo_brier": 0.21624,
+      "ens_brier": 0.21681,
+      "mkt_brier": 0.21498,
+      "vegas_brier": 0.21544
+    },
+    {
+      "season": 2017,
+      "games": 267,
+      "elo_acc": 0.6742,
+      "roll_acc": 0.6592,
+      "ens_acc": 0.6629,
+      "mkt_acc": 0.7041,
+      "vegas_acc": 0.7041,
+      "elo_brier": 0.21704,
+      "ens_brier": 0.2161,
+      "mkt_brier": 0.20257,
+      "vegas_brier": 0.20262
+    },
+    {
+      "season": 2018,
+      "games": 267,
+      "elo_acc": 0.6151,
+      "roll_acc": 0.6642,
+      "ens_acc": 0.6377,
+      "mkt_acc": 0.6604,
+      "vegas_acc": 0.6566,
+      "elo_brier": 0.22188,
+      "ens_brier": 0.21584,
+      "mkt_brier": 0.21069,
+      "vegas_brier": 0.21086
+    },
+    {
+      "season": 2019,
+      "games": 267,
+      "elo_acc": 0.6391,
+      "roll_acc": 0.6203,
+      "ens_acc": 0.6391,
+      "mkt_acc": 0.6429,
+      "vegas_acc": 0.6429,
+      "elo_brier": 0.22335,
+      "ens_brier": 0.2241,
+      "mkt_brier": 0.21378,
+      "vegas_brier": 0.21334
+    },
+    {
+      "season": 2020,
+      "games": 269,
+      "elo_acc": 0.6567,
+      "roll_acc": 0.6567,
+      "ens_acc": 0.6791,
+      "mkt_acc": 0.6716,
+      "vegas_acc": 0.6754,
+      "elo_brier": 0.21369,
+      "ens_brier": 0.21499,
+      "mkt_brier": 0.20098,
+      "vegas_brier": 0.20124
+    },
+    {
+      "season": 2021,
+      "games": 285,
+      "elo_acc": 0.6021,
+      "roll_acc": 0.6021,
+      "ens_acc": 0.6127,
+      "mkt_acc": 0.6232,
+      "vegas_acc": 0.6232,
+      "elo_brier": 0.23132,
+      "ens_brier": 0.23234,
+      "mkt_brier": 0.21897,
+      "vegas_brier": 0.21713
+    },
+    {
+      "season": 2022,
+      "games": 284,
+      "elo_acc": 0.6383,
+      "roll_acc": 0.6206,
+      "ens_acc": 0.6312,
+      "mkt_acc": 0.6631,
+      "vegas_acc": 0.656,
+      "elo_brier": 0.22146,
+      "ens_brier": 0.22032,
+      "mkt_brier": 0.20804,
+      "vegas_brier": 0.20799
+    },
+    {
+      "season": 2023,
+      "games": 285,
+      "elo_acc": 0.607,
+      "roll_acc": 0.586,
+      "ens_acc": 0.607,
+      "mkt_acc": 0.6737,
+      "vegas_acc": 0.6702,
+      "elo_brier": 0.2311,
+      "ens_brier": 0.22941,
+      "mkt_brier": 0.21759,
+      "vegas_brier": 0.21864
+    },
+    {
+      "season": 2024,
+      "games": 285,
+      "elo_acc": 0.6772,
+      "roll_acc": 0.6526,
+      "ens_acc": 0.6737,
+      "mkt_acc": 0.7053,
+      "vegas_acc": 0.7088,
+      "elo_brier": 0.21104,
+      "ens_brier": 0.21384,
+      "mkt_brier": 0.20048,
+      "vegas_brier": 0.20097
+    },
+    {
+      "season": 2025,
+      "games": 285,
+      "elo_acc": 0.6444,
+      "roll_acc": 0.6232,
+      "ens_acc": 0.6303,
+      "mkt_acc": 0.6585,
+      "vegas_acc": 0.6585,
+      "elo_brier": 0.22207,
+      "ens_brier": 0.22035,
+      "mkt_brier": 0.21082,
+      "vegas_brier": 0.21038
+    }
+  ],
+  "calibration": {
+    "ensemble": [
+      {
+        "bin": "0-10%",
+        "bin_mid": 0.05,
+        "count": 1,
+        "mean_pred": 0.0961,
+        "actual_rate": 0.0
+      },
+      {
+        "bin": "10-20%",
+        "bin_mid": 0.15,
+        "count": 44,
+        "mean_pred": 0.175,
+        "actual_rate": 0.25
+      },
+      {
+        "bin": "20-30%",
+        "bin_mid": 0.25,
+        "count": 252,
+        "mean_pred": 0.2591,
+        "actual_rate": 0.3036
+      },
+      {
+        "bin": "30-40%",
+        "bin_mid": 0.35,
+        "count": 466,
+        "mean_pred": 0.3589,
+        "actual_rate": 0.3337
+      },
+      {
+        "bin": "40-50%",
+        "bin_mid": 0.45,
+        "count": 754,
+        "mean_pred": 0.4504,
+        "actual_rate": 0.4297
+      },
+      {
+        "bin": "50-60%",
+        "bin_mid": 0.55,
+        "count": 925,
+        "mean_pred": 0.5518,
+        "actual_rate": 0.5395
+      },
+      {
+        "bin": "60-70%",
+        "bin_mid": 0.65,
+        "count": 956,
+        "mean_pred": 0.6459,
+        "actual_rate": 0.6412
+      },
+      {
+        "bin": "70-80%",
+        "bin_mid": 0.75,
+        "count": 653,
+        "mean_pred": 0.748,
+        "actual_rate": 0.7466
+      },
+      {
+        "bin": "80-90%",
+        "bin_mid": 0.85,
+        "count": 302,
+        "mean_pred": 0.8381,
+        "actual_rate": 0.8444
+      },
+      {
+        "bin": "90-100%",
+        "bin_mid": 0.95,
+        "count": 10,
+        "mean_pred": 0.9097,
+        "actual_rate": 0.9
+      }
+    ],
+    "elo": [
+      {
+        "bin": "0-10%",
+        "bin_mid": 0.05,
+        "count": 1,
+        "mean_pred": 0.0933,
+        "actual_rate": 0.0
+      },
+      {
+        "bin": "10-20%",
+        "bin_mid": 0.15,
+        "count": 69,
+        "mean_pred": 0.1639,
+        "actual_rate": 0.2391
+      },
+      {
+        "bin": "20-30%",
+        "bin_mid": 0.25,
+        "count": 274,
+        "mean_pred": 0.258,
+        "actual_rate": 0.3066
+      },
+      {
+        "bin": "30-40%",
+        "bin_mid": 0.35,
+        "count": 489,
+        "mean_pred": 0.3559,
+        "actual_rate": 0.3548
+      },
+      {
+        "bin": "40-50%",
+        "bin_mid": 0.45,
+        "count": 714,
+        "mean_pred": 0.452,
+        "actual_rate": 0.4251
+      },
+      {
+        "bin": "50-60%",
+        "bin_mid": 0.55,
+        "count": 887,
+        "mean_pred": 0.5502,
+        "actual_rate": 0.5609
+      },
+      {
+        "bin": "60-70%",
+        "bin_mid": 0.65,
+        "count": 908,
+        "mean_pred": 0.6485,
+        "actual_rate": 0.6156
+      },
+      {
+        "bin": "70-80%",
+        "bin_mid": 0.75,
+        "count": 652,
+        "mean_pred": 0.7466,
+        "actual_rate": 0.737
+      },
+      {
+        "bin": "80-90%",
+        "bin_mid": 0.85,
+        "count": 336,
+        "mean_pred": 0.8381,
+        "actual_rate": 0.8512
+      },
+      {
+        "bin": "90-100%",
+        "bin_mid": 0.95,
+        "count": 33,
+        "mean_pred": 0.9143,
+        "actual_rate": 0.9091
+      }
+    ],
+    "vegas": [
+      {
+        "bin": "0-10%",
+        "bin_mid": 0.05,
+        "count": 4,
+        "mean_pred": 0.0945,
+        "actual_rate": 0.0
+      },
+      {
+        "bin": "10-20%",
+        "bin_mid": 0.15,
+        "count": 78,
+        "mean_pred": 0.1635,
+        "actual_rate": 0.2051
+      },
+      {
+        "bin": "20-30%",
+        "bin_mid": 0.25,
+        "count": 314,
+        "mean_pred": 0.2567,
+        "actual_rate": 0.2357
+      },
+      {
+        "bin": "30-40%",
+        "bin_mid": 0.35,
+        "count": 553,
+        "mean_pred": 0.3536,
+        "actual_rate": 0.3463
+      },
+      {
+        "bin": "40-50%",
+        "bin_mid": 0.45,
+        "count": 623,
+        "mean_pred": 0.4461,
+        "actual_rate": 0.4374
+      },
+      {
+        "bin": "50-60%",
+        "bin_mid": 0.55,
+        "count": 742,
+        "mean_pred": 0.5538,
+        "actual_rate": 0.5377
+      },
+      {
+        "bin": "60-70%",
+        "bin_mid": 0.65,
+        "count": 904,
+        "mean_pred": 0.6483,
+        "actual_rate": 0.6267
+      },
+      {
+        "bin": "70-80%",
+        "bin_mid": 0.75,
+        "count": 795,
+        "mean_pred": 0.7485,
+        "actual_rate": 0.7604
+      },
+      {
+        "bin": "80-90%",
+        "bin_mid": 0.85,
+        "count": 322,
+        "mean_pred": 0.8434,
+        "actual_rate": 0.868
+      },
+      {
+        "bin": "90-100%",
+        "bin_mid": 0.95,
+        "count": 28,
+        "mean_pred": 0.9161,
+        "actual_rate": 0.9643
+      }
+    ]
+  },
+  "ats_buckets_ensemble": [
+    {
+      "bucket": "All Games (>0 pts)",
+      "min_edge": 0.0,
+      "bets": 4363,
+      "wins": 2149,
+      "losses": 2105,
+      "pushes": 109,
+      "win_rate": 0.5052,
+      "flat_profit_units": -166.5,
+      "flat_roi": -0.0356,
+      "kelly_final_bankroll": 38.01,
+      "kelly_return_pct": -0.6199
+    },
+    {
+      "bucket": "Edge >= 1.5 pts",
+      "min_edge": 1.5,
+      "bets": 2507,
+      "wins": 1248,
+      "losses": 1191,
+      "pushes": 68,
+      "win_rate": 0.5117,
+      "flat_profit_units": -62.1,
+      "flat_roi": -0.0231,
+      "kelly_final_bankroll": 38.01,
+      "kelly_return_pct": -0.6199
+    },
+    {
+      "bucket": "Edge >= 3.0 pts",
+      "min_edge": 3.0,
+      "bets": 1214,
+      "wins": 602,
+      "losses": 583,
+      "pushes": 29,
+      "win_rate": 0.508,
+      "flat_profit_units": -39.3,
+      "flat_roi": -0.0301,
+      "kelly_final_bankroll": 41.58,
+      "kelly_return_pct": -0.5842
+    },
+    {
+      "bucket": "Edge >= 4.5 pts",
+      "min_edge": 4.5,
+      "bets": 537,
+      "wins": 272,
+      "losses": 255,
+      "pushes": 10,
+      "win_rate": 0.5161,
+      "flat_profit_units": -8.5,
+      "flat_roi": -0.0147,
+      "kelly_final_bankroll": 67.47,
+      "kelly_return_pct": -0.3253
+    },
+    {
+      "bucket": "Edge >= 6.0 pts",
+      "min_edge": 6.0,
+      "bets": 201,
+      "wins": 98,
+      "losses": 100,
+      "pushes": 3,
+      "win_rate": 0.4949,
+      "flat_profit_units": -12.0,
+      "flat_roi": -0.0551,
+      "kelly_final_bankroll": 66.43,
+      "kelly_return_pct": -0.3357
+    }
+  ],
+  "ats_buckets_elo": [
+    {
+      "bucket": "All Games (>0 pts)",
+      "min_edge": 0.0,
+      "bets": 4363,
+      "wins": 2143,
+      "losses": 2111,
+      "pushes": 109,
+      "win_rate": 0.5038,
+      "flat_profit_units": -179.1,
+      "flat_roi": -0.0383,
+      "kelly_final_bankroll": 45.29,
+      "kelly_return_pct": -0.5471
+    },
+    {
+      "bucket": "Edge >= 1.5 pts",
+      "min_edge": 1.5,
+      "bets": 2654,
+      "wins": 1316,
+      "losses": 1268,
+      "pushes": 70,
+      "win_rate": 0.5093,
+      "flat_profit_units": -78.8,
+      "flat_roi": -0.0277,
+      "kelly_final_bankroll": 45.29,
+      "kelly_return_pct": -0.5471
+    },
+    {
+      "bucket": "Edge >= 3.0 pts",
+      "min_edge": 3.0,
+      "bets": 1374,
+      "wins": 687,
+      "losses": 654,
+      "pushes": 33,
+      "win_rate": 0.5123,
+      "flat_profit_units": -32.4,
+      "flat_roi": -0.022,
+      "kelly_final_bankroll": 48.87,
+      "kelly_return_pct": -0.5113
+    },
+    {
+      "bucket": "Edge >= 4.5 pts",
+      "min_edge": 4.5,
+      "bets": 608,
+      "wins": 309,
+      "losses": 290,
+      "pushes": 9,
+      "win_rate": 0.5159,
+      "flat_profit_units": -10.0,
+      "flat_roi": -0.0152,
+      "kelly_final_bankroll": 62.82,
+      "kelly_return_pct": -0.3718
+    },
+    {
+      "bucket": "Edge >= 6.0 pts",
+      "min_edge": 6.0,
+      "bets": 264,
+      "wins": 136,
+      "losses": 125,
+      "pushes": 3,
+      "win_rate": 0.5211,
+      "flat_profit_units": -1.5,
+      "flat_roi": -0.0052,
+      "kelly_final_bankroll": 86.24,
+      "kelly_return_pct": -0.1376
+    }
+  ],
+  "bankroll_curve_edge_3pt": [
+    {
+      "season": 2010,
+      "wins": 29,
+      "losses": 36,
+      "season_profit_units": -10.6,
+      "cumulative_profit_units": -10.6,
+      "cumulative_bets": 65
+    },
+    {
+      "season": 2011,
+      "wins": 35,
+      "losses": 36,
+      "season_profit_units": -4.6,
+      "cumulative_profit_units": -15.2,
+      "cumulative_bets": 136
+    },
+    {
+      "season": 2012,
+      "wins": 27,
+      "losses": 32,
+      "season_profit_units": -8.2,
+      "cumulative_profit_units": -23.4,
+      "cumulative_bets": 195
+    },
+    {
+      "season": 2013,
+      "wins": 37,
+      "losses": 42,
+      "season_profit_units": -9.2,
+      "cumulative_profit_units": -32.6,
+      "cumulative_bets": 274
+    },
+    {
+      "season": 2014,
+      "wins": 42,
+      "losses": 27,
+      "season_profit_units": 12.3,
+      "cumulative_profit_units": -20.3,
+      "cumulative_bets": 343
+    },
+    {
+      "season": 2015,
+      "wins": 38,
+      "losses": 31,
+      "season_profit_units": 3.9,
+      "cumulative_profit_units": -16.4,
+      "cumulative_bets": 412
+    },
+    {
+      "season": 2016,
+      "wins": 37,
+      "losses": 32,
+      "season_profit_units": 1.8,
+      "cumulative_profit_units": -14.6,
+      "cumulative_bets": 481
+    },
+    {
+      "season": 2017,
+      "wins": 35,
+      "losses": 38,
+      "season_profit_units": -6.8,
+      "cumulative_profit_units": -21.4,
+      "cumulative_bets": 554
+    },
+    {
+      "season": 2018,
+      "wins": 46,
+      "losses": 38,
+      "season_profit_units": 4.2,
+      "cumulative_profit_units": -17.2,
+      "cumulative_bets": 638
+    },
+    {
+      "season": 2019,
+      "wins": 33,
+      "losses": 30,
+      "season_profit_units": 0.0,
+      "cumulative_profit_units": -17.2,
+      "cumulative_bets": 701
+    },
+    {
+      "season": 2020,
+      "wins": 37,
+      "losses": 33,
+      "season_profit_units": 0.7,
+      "cumulative_profit_units": -16.5,
+      "cumulative_bets": 771
+    },
+    {
+      "season": 2021,
+      "wins": 38,
+      "losses": 43,
+      "season_profit_units": -9.3,
+      "cumulative_profit_units": -25.8,
+      "cumulative_bets": 852
+    },
+    {
+      "season": 2022,
+      "wins": 52,
+      "losses": 45,
+      "season_profit_units": 2.5,
+      "cumulative_profit_units": -23.3,
+      "cumulative_bets": 949
+    },
+    {
+      "season": 2023,
+      "wins": 32,
+      "losses": 36,
+      "season_profit_units": -7.6,
+      "cumulative_profit_units": -30.9,
+      "cumulative_bets": 1017
+    },
+    {
+      "season": 2024,
+      "wins": 55,
+      "losses": 45,
+      "season_profit_units": 5.5,
+      "cumulative_profit_units": -25.4,
+      "cumulative_bets": 1117
+    },
+    {
+      "season": 2025,
+      "wins": 29,
+      "losses": 39,
+      "season_profit_units": -13.9,
+      "cumulative_profit_units": -39.3,
+      "cumulative_bets": 1185
+    }
+  ],
+  "bankroll_curve_edge_1_5pt": [
+    {
+      "season": 2010,
+      "wins": 66,
+      "losses": 79,
+      "season_profit_units": -20.9,
+      "cumulative_profit_units": -20.9,
+      "cumulative_bets": 145
+    },
+    {
+      "season": 2011,
+      "wins": 91,
+      "losses": 72,
+      "season_profit_units": 11.8,
+      "cumulative_profit_units": -9.1,
+      "cumulative_bets": 308
+    },
+    {
+      "season": 2012,
+      "wins": 65,
+      "losses": 71,
+      "season_profit_units": -13.1,
+      "cumulative_profit_units": -22.2,
+      "cumulative_bets": 444
+    },
+    {
+      "season": 2013,
+      "wins": 79,
+      "losses": 73,
+      "season_profit_units": -1.3,
+      "cumulative_profit_units": -23.5,
+      "cumulative_bets": 596
+    },
+    {
+      "season": 2014,
+      "wins": 79,
+      "losses": 72,
+      "season_profit_units": -0.2,
+      "cumulative_profit_units": -23.7,
+      "cumulative_bets": 747
+    },
+    {
+      "season": 2015,
+      "wins": 78,
+      "losses": 66,
+      "season_profit_units": 5.4,
+      "cumulative_profit_units": -18.3,
+      "cumulative_bets": 891
+    },
+    {
+      "season": 2016,
+      "wins": 65,
+      "losses": 74,
+      "season_profit_units": -16.4,
+      "cumulative_profit_units": -34.7,
+      "cumulative_bets": 1030
+    },
+    {
+      "season": 2017,
+      "wins": 76,
+      "losses": 75,
+      "season_profit_units": -6.5,
+      "cumulative_profit_units": -41.2,
+      "cumulative_bets": 1181
+    },
+    {
+      "season": 2018,
+      "wins": 85,
+      "losses": 70,
+      "season_profit_units": 8.0,
+      "cumulative_profit_units": -33.2,
+      "cumulative_bets": 1336
+    },
+    {
+      "season": 2019,
+      "wins": 75,
+      "losses": 70,
+      "season_profit_units": -2.0,
+      "cumulative_profit_units": -35.2,
+      "cumulative_bets": 1481
+    },
+    {
+      "season": 2020,
+      "wins": 86,
+      "losses": 68,
+      "season_profit_units": 11.2,
+      "cumulative_profit_units": -24.0,
+      "cumulative_bets": 1635
+    },
+    {
+      "season": 2021,
+      "wins": 80,
+      "losses": 82,
+      "season_profit_units": -10.2,
+      "cumulative_profit_units": -34.2,
+      "cumulative_bets": 1797
+    },
+    {
+      "season": 2022,
+      "wins": 92,
+      "losses": 76,
+      "season_profit_units": 8.4,
+      "cumulative_profit_units": -25.8,
+      "cumulative_bets": 1965
+    },
+    {
+      "season": 2023,
+      "wins": 72,
+      "losses": 90,
+      "season_profit_units": -27.0,
+      "cumulative_profit_units": -52.8,
+      "cumulative_bets": 2127
+    },
+    {
+      "season": 2024,
+      "wins": 90,
+      "losses": 79,
+      "season_profit_units": 3.1,
+      "cumulative_profit_units": -49.7,
+      "cumulative_bets": 2296
+    },
+    {
+      "season": 2025,
+      "wins": 69,
+      "losses": 74,
+      "season_profit_units": -12.4,
+      "cumulative_profit_units": -62.1,
+      "cumulative_bets": 2439
+    }
+  ]
+}

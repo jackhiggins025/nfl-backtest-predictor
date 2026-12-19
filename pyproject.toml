@@ -1,0 +1,15 @@
+[project]
+name = "nfl-backtest-predictor"
+version = "1.0.0"
+description = "Zero-leakage walk-forward backtested NFL game predictor with Dynamic Elo, Rolling Efficiency, and Regularized Ensemble."
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
